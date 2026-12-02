@@ -11,8 +11,7 @@ if [ "$CURRENT_VERSION" != "$NEW_VERSION" ] ; then
     if git-cliff --current -o CHANGELOG.md ; then
 
         echo "Building version: $NEW_VERSION"
-        export CARGO_TARGET_DIR=target/cross
-        if cargo build --target --release ; then
+        if cargo build --release ; then
             echo "Done!"
             git push origin HEAD
             git push origin $NEW_VERSION
